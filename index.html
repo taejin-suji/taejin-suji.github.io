@@ -155,7 +155,7 @@ html{scroll-behavior:smooth}#gallery,#guestbook,#location,#top{scroll-margin-top
 .card .nm{margin:14px 0 4px;font-size:17px}.card .nm small{font-size:12px;color:var(--sub);margin:0 6px 0 0;letter-spacing:0}
 .hrt{font-style:normal;color:var(--sage);font-size:13px;margin-right:4px}
 .ico.dk a{background:var(--sage);border-color:var(--sage);color:#fff}
-.pill{pointer-events:none;margin-top:14px;min-height:34px;padding:0 22px;border-radius:17px;border:0;background:var(--paper);color:var(--sub);font-size:14px}
+.pill{pointer-events:none;display:inline-flex;align-items:center;margin-top:0;min-height:34px;padding:0 22px;border-radius:17px;border:0;background:var(--paper);color:var(--sub);font-size:14px}
 .par{margin-top:20px;padding-top:18px;border-top:1px dashed var(--pale);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
 .par[hidden]{display:none}
 .par .pp{text-align:center}.par .pp p{margin:0;font-size:17px;color:var(--ink)}.par .pp small{font-size:12px;color:var(--sub);margin-left:4px}
@@ -202,8 +202,8 @@ html{scroll-behavior:smooth}#gallery,#guestbook,#location,#top{scroll-margin-top
 <section class="fade">
 <h2>GROOM &amp; BRIDE</h2>
 <div class="cards">
-<div class="card"><img src="img/t05.jpg" alt="신랑 이태진" loading="lazy"><p class="nm"><i class="hrt">♥</i><small>신랑</small>이태진</p><div class="ico dk" data-p="groom"></div><span class="pill" style="display:inline-flex;align-items:center">신랑측 혼주</span></div>
-<div class="card"><img src="img/t06.jpg" alt="신부 김수지" loading="lazy"><p class="nm"><i class="hrt">♥</i><small>신부</small>김수지</p><div class="ico dk" data-p="bride"></div><span class="pill" style="display:inline-flex;align-items:center">신부측 혼주</span></div>
+<div class="card"><img src="img/t05.jpg" alt="신랑 이태진" loading="lazy"><p class="nm"><i class="hrt">♥</i><small>신랑</small>이태진</p><div class="ico dk" data-p="groom"></div></div>
+<div class="card"><img src="img/t06.jpg" alt="신부 김수지" loading="lazy"><p class="nm"><i class="hrt">♥</i><small>신부</small>김수지</p><div class="ico dk" data-p="bride"></div></div>
 </div>
 <div class="par" id="par"></div>
 </section>
@@ -357,7 +357,7 @@ const sms='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const btns=n=>n?`<a href="tel:${n}" aria-label="전화">${tel}</a><a href="sms:${n}" aria-label="문자">${sms}</a>`:'';
 document.querySelectorAll('.card .ico').forEach(el=>{const n=PH[el.dataset.p];el.innerHTML=btns(n);if(!n)el.style.display='none'});
 {const col=k=>PH.par[k].map(([r,nm,n])=>`<div class="pp"><p>${nm}<small>${r==='아버지'?'아버님':'어머님'}</small></p>${n?`<div class="ico">${btns(n)}</div>`:''}</div>`);
-const g=col('groom'),b=col('bride');$('par').innerHTML=[g[0],b[0],g[1],b[1]].join('');
+const g=col('groom'),b=col('bride');$('par').innerHTML=['<div class="pp"><span class="pill">신랑측 혼주</span></div>','<div class="pp"><span class="pill">신부측 혼주</span></div>',g[0],b[0],g[1],b[1]].join('');
 }
 const hero=document.querySelector('.hero');new IntersectionObserver(([e])=>document.body.classList.toggle('navon',!e.isIntersecting),{threshold:.08}).observe(hero);
 const inClaude=/claude/.test(location.hostname);
